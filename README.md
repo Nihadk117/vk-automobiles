@@ -14,6 +14,10 @@ Shop profile: Edavannapara, Malappuram · PINCODE: 673645 · Phone: +91702572464
 
 Local single-computer retail software for a spare-parts shop in Kerala. Next.js App Router, React, TypeScript and SQLite. Core workflows are implemented for a shop pilot; the actual printer and shop-machine installation still need operational acceptance.
 
+## From stock entry to receipt
+
+The Windows launcher starts the local service and opens it in a browser. The shop records spare-parts stock and bills in the same SQLite database. Start with the [shop guide](docs/shop-guide.md) for billing, inventory, and recovery procedures. The npm scripts and CI workflow cover application checks and Windows packaging.
+
 ## Run this checkout
 
 After building, run `npm run launcher:local` on Windows, then double-click `release/Local launcher/VK Automobiles.exe`. It starts the backend without a console, waits for database health and opens **http://127.0.0.1:3000/shop/home** in the default browser. Repeated clicks reuse the verified running instance. Closing the browser leaves the backend running; after restarting Windows, click the launcher again. Checkout records remain in `data/shop.sqlite`. Browser/launcher tests use isolated databases; no sample records are inserted into the shop.
